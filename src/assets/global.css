@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Rajdhani:wght@400;500;600;700&display=swap');
 
 *,
 *::before,
@@ -9,33 +9,39 @@
 }
 
 :root {
-  --bg: #0a0a0a;
-  --desktop: #0d0d0d;
-  --surface: #111111;
-  --surface-raised: #1a1a1a;
-  --border: #2a2a2a;
-  --border-light: #3a3a3a;
-  --accent: #33ff33;
-  --accent-hover: #66ff66;
-  --accent-dim: #1a8c1a;
-  --accent-subtle: rgba(51, 255, 51, 0.08);
-  --text: #88cc88;
-  --text-dim: #557755;
-  --text-bright: #33ff33;
-  --sidebar-bg: #080808;
-  --sidebar-hover: #151515;
-  --sidebar-active: rgba(51, 255, 51, 0.1);
-  --titlebar-bg: #0a0a0a;
-  --btn-close: #ff4444;
-  --btn-min: #ffaa00;
-  --btn-max: #33ff33;
-  --icon-file: #33ff33;
-  --icon-folder: #66ff66;
-  --font-mono: 'IBM Plex Mono', 'Fira Code', 'Cascadia Code', 'Consolas', 'Courier New', monospace;
-  --radius: 4px;
-  --radius-sm: 2px;
-  --glow: 0 0 8px rgba(51, 255, 51, 0.3);
-  --glow-strong: 0 0 16px rgba(51, 255, 51, 0.4), 0 0 4px rgba(51, 255, 51, 0.6);
+  --bg: #0a0a0c;
+  --desktop: #08080a;
+  --surface: #0e0e12;
+  --surface-raised: #14141a;
+  --border: #2a2a35;
+  --border-light: #3a3a48;
+  --accent: #ff6600;
+  --accent-hover: #ff8833;
+  --accent-dim: #994400;
+  --accent-subtle: rgba(255, 102, 0, 0.08);
+  --red: #cc0000;
+  --red-bright: #ff2222;
+  --red-dim: rgba(204, 0, 0, 0.15);
+  --yellow: #ffcc00;
+  --text: #aab0c0;
+  --text-dim: #5a6070;
+  --text-bright: #e8e8f0;
+  --sidebar-bg: #060608;
+  --sidebar-hover: #12121a;
+  --sidebar-active: rgba(255, 102, 0, 0.12);
+  --titlebar-bg: #06060a;
+  --btn-close: #cc0000;
+  --btn-min: #ffcc00;
+  --btn-max: #ff6600;
+  --icon-file: #ff6600;
+  --icon-folder: #ffcc00;
+  --font-display: 'Rajdhani', 'Segoe UI', sans-serif;
+  --font-mono: 'IBM Plex Mono', 'Consolas', 'Courier New', monospace;
+  --radius: 0px;
+  --radius-sm: 0px;
+  --glow: 0 0 8px rgba(255, 102, 0, 0.35);
+  --glow-strong: 0 0 16px rgba(255, 102, 0, 0.5), 0 0 4px rgba(255, 102, 0, 0.7);
+  --glow-red: 0 0 10px rgba(204, 0, 0, 0.4);
 }
 
 html, body {
@@ -82,21 +88,24 @@ a:hover {
   pointer-events: none;
   background: repeating-linear-gradient(
     0deg,
-    rgba(51, 255, 51, 0.015) 0px,
-    rgba(51, 255, 51, 0.015) 1px,
+    rgba(255, 102, 0, 0.008) 0px,
+    rgba(255, 102, 0, 0.008) 1px,
     transparent 1px,
-    transparent 3px
+    transparent 4px
   );
   z-index: 9999;
 }
 
-/* CRT vignette */
+/* Grid pattern on desktop */
 #app::before {
   content: '';
   position: fixed;
   inset: 0;
   pointer-events: none;
-  background: radial-gradient(ellipse at center, transparent 60%, rgba(0, 0, 0, 0.4) 100%);
+  background:
+    linear-gradient(rgba(255, 102, 0, 0.015) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 102, 0, 0.015) 1px, transparent 1px);
+  background-size: 40px 40px;
   z-index: 9998;
 }
 
@@ -105,36 +114,49 @@ a:hover {
   0% {
     transform: translate(-50%, -50%) scale(0);
     opacity: 1;
+    border-width: 2px;
   }
   100% {
     transform: translate(-50%, -50%) scale(1);
     opacity: 0;
+    border-width: 1px;
   }
 }
 
 .click-ripple {
   position: fixed;
-  width: 30px;
-  height: 30px;
-  border-radius: 50%;
-  border: 1.5px solid var(--accent);
+  width: 36px;
+  height: 36px;
+  border: 2px solid var(--accent);
   box-shadow: var(--glow);
   pointer-events: none;
   z-index: 99999;
-  animation: ripple-expand 0.35s ease-out forwards;
+  animation: ripple-expand 0.3s ease-out forwards;
+}
+
+/* Hazard stripe utility */
+.hazard-stripe {
+  background: repeating-linear-gradient(
+    -45deg,
+    var(--accent) 0px,
+    var(--accent) 4px,
+    transparent 4px,
+    transparent 8px
+  );
+  height: 3px;
+  opacity: 0.6;
 }
 
 /* Scrollbar styling */
 ::-webkit-scrollbar {
-  width: 6px;
+  width: 4px;
 }
 ::-webkit-scrollbar-track {
   background: var(--bg);
 }
 ::-webkit-scrollbar-thumb {
-  background: var(--border-light);
-  border-radius: 3px;
+  background: var(--accent-dim);
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--accent-dim);
+  background: var(--accent);
 }

@@ -1,42 +1,36 @@
 <template>
   <TerminalWindow title="home">
-    <h2 class="greeting">Hello, World!</h2>
-    <p class="intro">Welcome to <strong>arkle.me</strong> — a personal portfolio and playground.</p>
+    <h2 class="greeting">HELLO, WORLD.</h2>
+    <p class="intro">Welcome to <strong>ARKLE.ME</strong> — personal operations terminal.</p>
 
     <div class="section">
-      <h3 class="section-title">Quick Links</h3>
+      <h3 class="section-title">// DIRECTORY INDEX</h3>
       <div class="link-grid">
         <router-link to="/projects" class="link-card">
-          <svg viewBox="0 0 16 16" width="20" height="20" fill="currentColor">
-            <path d="M1.5 1A1.5 1.5 0 000 2.5v11A1.5 1.5 0 001.5 15h13a1.5 1.5 0 001.5-1.5v-9A1.5 1.5 0 0014.5 4H7.71a1 1 0 01-.7-.29L5.59 2.29a1 1 0 00-.7-.29H1.5z"/>
-          </svg>
+          <span class="card-indicator"></span>
           <div>
-            <span class="link-name">projects/</span>
-            <span class="link-desc">Random stuff I have done</span>
+            <span class="link-name">PROJECTS</span>
+            <span class="link-desc">Development archives</span>
           </div>
         </router-link>
         <router-link to="/art" class="link-card">
-          <svg viewBox="0 0 16 16" width="20" height="20" fill="currentColor">
-            <path d="M1.5 1A1.5 1.5 0 000 2.5v11A1.5 1.5 0 001.5 15h13a1.5 1.5 0 001.5-1.5v-9A1.5 1.5 0 0014.5 4H7.71a1 1 0 01-.7-.29L5.59 2.29a1 1 0 00-.7-.29H1.5z"/>
-          </svg>
+          <span class="card-indicator"></span>
           <div>
-            <span class="link-name">art/</span>
-            <span class="link-desc">My art</span>
+            <span class="link-name">ART</span>
+            <span class="link-desc">Visual data output</span>
           </div>
         </router-link>
         <router-link to="/writing" class="link-card">
-          <svg viewBox="0 0 16 16" width="20" height="20" fill="currentColor">
-            <path d="M3.5 1A1.5 1.5 0 002 2.5v11A1.5 1.5 0 003.5 15h9a1.5 1.5 0 001.5-1.5V5.621a1 1 0 00-.293-.707l-3.621-3.621A1 1 0 009.379 1H3.5zM4 4h4v3h3v6H4V4z"/>
-          </svg>
+          <span class="card-indicator"></span>
           <div>
-            <span class="link-name">writing</span>
-            <span class="link-desc">Words &amp; thoughts</span>
+            <span class="link-name">WRITING</span>
+            <span class="link-desc">Text log entries</span>
           </div>
         </router-link>
       </div>
     </div>
 
-    <p class="hint">Use the sidebar to browse around.</p>
+    <p class="hint">// SELECT SECTION FROM SIDEBAR TO NAVIGATE</p>
   </TerminalWindow>
 </template>
 
@@ -46,80 +40,94 @@ import TerminalWindow from '../components/TerminalWindow.vue'
 
 <style scoped>
 .greeting {
-  font-size: 20px;
-  font-weight: 600;
+  font-family: var(--font-display);
+  font-size: 26px;
+  font-weight: 700;
   color: var(--accent);
-  margin-bottom: 6px;
+  margin-bottom: 4px;
   text-shadow: var(--glow);
+  letter-spacing: 2px;
 }
 
 .intro {
   color: var(--text);
-  margin-bottom: 20px;
+  margin-bottom: 24px;
   line-height: 1.6;
 }
 
 .section {
-  margin-bottom: 20px;
+  margin-bottom: 24px;
 }
 
 .section-title {
-  font-size: 11px;
+  font-family: var(--font-mono);
+  font-size: 10px;
   text-transform: uppercase;
-  letter-spacing: 0.6px;
+  letter-spacing: 2px;
   color: var(--text-dim);
-  margin-bottom: 10px;
-  font-weight: 600;
+  margin-bottom: 12px;
+  font-weight: 500;
 }
 
 .link-grid {
   display: flex;
-  gap: 10px;
+  gap: 8px;
 }
 
 .link-card {
   display: flex;
   align-items: center;
-  gap: 10px;
-  padding: 12px 16px;
+  gap: 12px;
+  padding: 14px 16px;
   background: var(--surface-raised);
   border: 1px solid var(--border);
-  border-radius: var(--radius-sm);
+  border-left: 3px solid var(--accent-dim);
   color: var(--text);
   text-decoration: none;
-  transition: background 0.12s, border-color 0.12s;
+  transition: all 0.1s;
   flex: 1;
 }
 
 .link-card:hover {
   background: var(--accent-subtle);
-  border-color: var(--accent-dim);
+  border-left-color: var(--accent);
   text-decoration: none;
   box-shadow: var(--glow);
 }
 
-.link-card svg {
-  color: var(--accent);
+.card-indicator {
+  width: 6px;
+  height: 6px;
+  background: var(--accent-dim);
   flex-shrink: 0;
+  transition: background 0.1s;
+}
+
+.link-card:hover .card-indicator {
+  background: var(--accent);
+  box-shadow: var(--glow);
 }
 
 .link-name {
   display: block;
-  font-weight: 500;
-  font-size: 13px;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 14px;
   color: var(--accent);
+  letter-spacing: 1px;
 }
 
 .link-desc {
   display: block;
-  font-size: 11px;
+  font-size: 10px;
   color: var(--text-dim);
-  margin-top: 1px;
+  margin-top: 2px;
+  letter-spacing: 0.5px;
 }
 
 .hint {
   color: var(--text-dim);
-  font-size: 12px;
-  font-style: italic;
+  font-size: 10px;
+  letter-spacing: 1px;
 }
 </style>

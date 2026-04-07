@@ -1,45 +1,42 @@
 <template>
   <div class="desktop">
-    <!-- Sidebar file browser -->
     <aside class="sidebar">
       <div class="sidebar-header">
-        <svg class="sidebar-icon" viewBox="0 0 16 16" width="14" height="14" fill="currentColor">
-          <path d="M1.5 1A1.5 1.5 0 000 2.5v11A1.5 1.5 0 001.5 15h13a1.5 1.5 0 001.5-1.5v-9A1.5 1.5 0 0014.5 4H7.71a1 1 0 01-.7-.29L5.59 2.29a1 1 0 00-.7-.29H1.5z"/>
-        </svg>
-        <span class="sidebar-title">arkle.me</span>
+        <div class="system-label">SYSTEM</div>
+        <div class="system-name">ARKLE.ME</div>
+        <div class="hazard-stripe"></div>
       </div>
+      <div class="nav-label">NAVIGATION</div>
       <nav class="file-tree">
         <router-link to="/" class="file-item" exact-active-class="active">
-          <svg class="file-icon" viewBox="0 0 16 16" width="14" height="14" fill="currentColor">
-            <path d="M3.5 1A1.5 1.5 0 002 2.5v11A1.5 1.5 0 003.5 15h9a1.5 1.5 0 001.5-1.5V5.621a1 1 0 00-.293-.707l-3.621-3.621A1 1 0 009.379 1H3.5zM4 4h4v3h3v6H4V4z"/>
-          </svg>
-          <span>home</span>
+          <span class="file-indicator"></span>
+          <span class="file-label">HOME</span>
         </router-link>
         <router-link to="/projects" class="file-item" active-class="active">
-          <svg class="file-icon" viewBox="0 0 16 16" width="14" height="14" fill="currentColor">
-            <path d="M1.5 1A1.5 1.5 0 000 2.5v11A1.5 1.5 0 001.5 15h13a1.5 1.5 0 001.5-1.5v-9A1.5 1.5 0 0014.5 4H7.71a1 1 0 01-.7-.29L5.59 2.29a1 1 0 00-.7-.29H1.5z"/>
-          </svg>
-          <span>projects</span>
+          <span class="file-indicator"></span>
+          <span class="file-label">PROJECTS</span>
         </router-link>
         <router-link to="/art" class="file-item" active-class="active">
-          <svg class="file-icon" viewBox="0 0 16 16" width="14" height="14" fill="currentColor">
-            <path d="M1.5 1A1.5 1.5 0 000 2.5v11A1.5 1.5 0 001.5 15h13a1.5 1.5 0 001.5-1.5v-9A1.5 1.5 0 0014.5 4H7.71a1 1 0 01-.7-.29L5.59 2.29a1 1 0 00-.7-.29H1.5z"/>
-          </svg>
-          <span>art</span>
+          <span class="file-indicator"></span>
+          <span class="file-label">ART</span>
         </router-link>
         <router-link to="/writing" class="file-item" active-class="active">
-          <svg class="file-icon" viewBox="0 0 16 16" width="14" height="14" fill="currentColor">
-            <path d="M3.5 1A1.5 1.5 0 002 2.5v11A1.5 1.5 0 003.5 15h9a1.5 1.5 0 001.5-1.5V5.621a1 1 0 00-.293-.707l-3.621-3.621A1 1 0 009.379 1H3.5zM4 4h4v3h3v6H4V4z"/>
-          </svg>
-          <span>writing</span>
+          <span class="file-indicator"></span>
+          <span class="file-label">WRITING</span>
         </router-link>
       </nav>
-      <div class="sidebar-footer">
-        <span class="clock">{{ time }}</span>
+      <div class="sidebar-status">
+        <div class="hazard-stripe"></div>
+        <div class="status-row">
+          <span class="status-label">STATUS</span>
+          <span class="status-value">OPERATIONAL</span>
+        </div>
+        <div class="status-row">
+          <span class="status-label">TIME</span>
+          <span class="status-value">{{ time }}</span>
+        </div>
       </div>
     </aside>
-
-    <!-- Main content area -->
     <main class="content-area">
       <router-view />
     </main>
@@ -57,13 +54,14 @@ function updateTime() {
   time.value = now.toLocaleTimeString('en-US', {
     hour: '2-digit',
     minute: '2-digit',
+    second: '2-digit',
     hour12: false
   })
 }
 
 onMounted(() => {
   updateTime()
-  timer = window.setInterval(updateTime, 10000)
+  timer = window.setInterval(updateTime, 1000)
 })
 
 onUnmounted(() => {
@@ -79,86 +77,134 @@ onUnmounted(() => {
 }
 
 .sidebar {
-  width: 200px;
+  width: 220px;
   flex-shrink: 0;
   background: var(--sidebar-bg);
-  border-right: 1px solid var(--border);
+  border-right: 2px solid var(--accent-dim);
   display: flex;
   flex-direction: column;
   user-select: none;
 }
 
 .sidebar-header {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 14px 14px 10px;
-  color: var(--accent);
-  font-size: 11px;
+  padding: 16px 16px 0;
+}
+
+.system-label {
+  font-family: var(--font-display);
+  font-size: 10px;
   font-weight: 600;
+  color: var(--text-dim);
+  letter-spacing: 3px;
   text-transform: uppercase;
-  letter-spacing: 1px;
 }
 
-.sidebar-icon {
+.system-name {
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 700;
   color: var(--accent);
-}
-
-.sidebar-title {
-  color: var(--accent);
+  letter-spacing: 2px;
   text-shadow: var(--glow);
+  line-height: 1.1;
+  margin: 4px 0 12px;
+}
+
+.hazard-stripe {
+  background: repeating-linear-gradient(
+    -45deg,
+    var(--accent) 0px,
+    var(--accent) 3px,
+    transparent 3px,
+    transparent 7px
+  );
+  height: 3px;
+  opacity: 0.5;
+}
+
+.nav-label {
+  font-family: var(--font-display);
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--text-dim);
+  letter-spacing: 2px;
+  padding: 16px 16px 6px;
 }
 
 .file-tree {
   display: flex;
   flex-direction: column;
-  padding: 0 6px;
+  padding: 0 8px;
   flex: 1;
+  gap: 2px;
 }
 
 .file-item {
   display: flex;
   align-items: center;
-  gap: 8px;
-  padding: 6px 10px;
-  border-radius: var(--radius-sm);
+  gap: 10px;
+  padding: 8px 12px;
   color: var(--text);
-  font-size: 13px;
-  transition: background 0.12s, color 0.12s;
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 1px;
   text-decoration: none;
+  border-left: 3px solid transparent;
+  transition: all 0.1s;
 }
 
 .file-item:hover {
   background: var(--sidebar-hover);
-  color: var(--accent-hover);
+  color: var(--accent);
+  border-left-color: var(--accent-dim);
   text-decoration: none;
-  text-shadow: var(--glow);
 }
 
 .file-item.active {
   background: var(--sidebar-active);
   color: var(--accent);
+  border-left-color: var(--accent);
   text-shadow: var(--glow);
 }
 
-.file-item.active .file-icon {
-  color: var(--accent);
-}
-
-.file-icon {
-  color: var(--icon-file);
+.file-indicator {
+  width: 6px;
+  height: 6px;
+  background: var(--border-light);
   flex-shrink: 0;
 }
 
-.file-item:nth-child(n+2) .file-icon {
-  color: var(--icon-folder);
+.file-item.active .file-indicator {
+  background: var(--accent);
+  box-shadow: var(--glow);
 }
 
-.sidebar-footer {
-  padding: 10px 14px;
-  border-top: 1px solid var(--border);
-  font-size: 11px;
-  color: var(--accent-dim);
+.file-item:hover .file-indicator {
+  background: var(--accent-dim);
+}
+
+.sidebar-status {
+  padding: 0 16px 14px;
+}
+
+.status-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 4px 0;
+  font-size: 10px;
+}
+
+.status-label {
+  font-family: var(--font-display);
+  color: var(--text-dim);
+  letter-spacing: 1px;
+  font-weight: 600;
+}
+
+.status-value {
+  color: var(--accent);
+  font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
 }
 
