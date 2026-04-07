@@ -12,7 +12,7 @@
           </svg>
           <div>
             <span class="link-name">projects/</span>
-            <span class="link-desc">Things I've built</span>
+            <span class="link-desc">Random stuff I have done</span>
           </div>
         </router-link>
         <router-link to="/art" class="link-card">
@@ -21,7 +21,16 @@
           </svg>
           <div>
             <span class="link-name">art/</span>
-            <span class="link-desc">Visual explorations</span>
+            <span class="link-desc">My art</span>
+          </div>
+        </router-link>
+        <router-link to="/writing" class="link-card">
+          <svg viewBox="0 0 16 16" width="20" height="20" fill="currentColor">
+            <path d="M3.5 1A1.5 1.5 0 002 2.5v11A1.5 1.5 0 003.5 15h9a1.5 1.5 0 001.5-1.5V5.621a1 1 0 00-.293-.707l-3.621-3.621A1 1 0 009.379 1H3.5zM4 4h4v3h3v6H4V4z"/>
+          </svg>
+          <div>
+            <span class="link-name">writing</span>
+            <span class="link-desc">Words &amp; thoughts</span>
           </div>
         </router-link>
       </div>
