@@ -19,8 +19,9 @@ import TerminalWindow from '../components/TerminalWindow.vue'
 .page-title {
   font-size: 18px;
   font-weight: 600;
-  color: var(--text-bright);
+  color: var(--accent);
   margin-bottom: 24px;
+  text-shadow: var(--glow);
 }
 
 .empty-state {

@@ -67,8 +67,9 @@ function openDoc(entry: WritingEntry) {
 .page-title {
   font-size: 18px;
   font-weight: 600;
-  color: var(--text-bright);
+  color: var(--accent);
   margin-bottom: 16px;
+  text-shadow: var(--glow);
 }
 
 .file-list {
@@ -97,10 +98,11 @@ function openDoc(entry: WritingEntry) {
 .file-row:hover {
   background: var(--surface-raised);
   border-color: var(--border);
+  box-shadow: var(--glow);
 }
 
 .file-row-icon {
-  color: var(--icon-file);
+  color: var(--accent);
   flex-shrink: 0;
 }
 
@@ -112,7 +114,7 @@ function openDoc(entry: WritingEntry) {
 
 .file-row-name {
   font-weight: 500;
-  color: var(--text-bright);
+  color: var(--accent);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;

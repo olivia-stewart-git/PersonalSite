@@ -1,3 +1,5 @@
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap');
+
 *,
 *::before,
 *::after {
@@ -7,31 +9,33 @@
 }
 
 :root {
-  --bg: #1e1e2e;
-  --desktop: #252536;
-  --surface: #2a2a3d;
-  --surface-raised: #313147;
-  --border: #3b3b54;
-  --border-light: #4a4a66;
-  --accent: #7aa2f7;
-  --accent-hover: #89b4fa;
-  --accent-subtle: rgba(122, 162, 247, 0.1);
-  --text: #cdd6f4;
-  --text-dim: #9399b2;
-  --text-bright: #ffffff;
-  --sidebar-bg: #1a1a2a;
-  --sidebar-hover: #2a2a3d;
-  --sidebar-active: rgba(122, 162, 247, 0.15);
-  --titlebar-bg: #181825;
-  --btn-close: #f38ba8;
-  --btn-min: #f9e2af;
-  --btn-max: #a6e3a1;
-  --icon-file: #89b4fa;
-  --icon-folder: #f9e2af;
-  --font-system: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
-  --font-mono: 'Consolas', 'Courier New', monospace;
-  --radius: 8px;
-  --radius-sm: 4px;
+  --bg: #0a0a0a;
+  --desktop: #0d0d0d;
+  --surface: #111111;
+  --surface-raised: #1a1a1a;
+  --border: #2a2a2a;
+  --border-light: #3a3a3a;
+  --accent: #33ff33;
+  --accent-hover: #66ff66;
+  --accent-dim: #1a8c1a;
+  --accent-subtle: rgba(51, 255, 51, 0.08);
+  --text: #88cc88;
+  --text-dim: #557755;
+  --text-bright: #33ff33;
+  --sidebar-bg: #080808;
+  --sidebar-hover: #151515;
+  --sidebar-active: rgba(51, 255, 51, 0.1);
+  --titlebar-bg: #0a0a0a;
+  --btn-close: #ff4444;
+  --btn-min: #ffaa00;
+  --btn-max: #33ff33;
+  --icon-file: #33ff33;
+  --icon-folder: #66ff66;
+  --font-mono: 'IBM Plex Mono', 'Fira Code', 'Cascadia Code', 'Consolas', 'Courier New', monospace;
+  --radius: 4px;
+  --radius-sm: 2px;
+  --glow: 0 0 8px rgba(51, 255, 51, 0.3);
+  --glow-strong: 0 0 16px rgba(51, 255, 51, 0.4), 0 0 4px rgba(51, 255, 51, 0.6);
 }
 
 html, body {
@@ -40,9 +44,10 @@ html, body {
   overflow: hidden;
   background: var(--bg);
   color: var(--text);
-  font-family: var(--font-system);
+  font-family: var(--font-mono);
   font-size: 13px;
-  line-height: 1.5;
+  line-height: 1.6;
+  cursor: url('./cursor-default.svg') 2 2, default;
 }
 
 #app {
@@ -55,6 +60,10 @@ html, body {
   color: var(--bg);
 }
 
+a, button, [role="button"], .file-item, .link-card, .file-row {
+  cursor: url('./cursor-pointer.svg') 4 2, pointer;
+}
+
 a {
   color: var(--accent);
   text-decoration: none;
@@ -62,6 +71,57 @@ a {
 
 a:hover {
   color: var(--accent-hover);
+  text-shadow: var(--glow);
+}
+
+/* Scanline overlay */
+#app::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    0deg,
+    rgba(51, 255, 51, 0.015) 0px,
+    rgba(51, 255, 51, 0.015) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+  z-index: 9999;
+}
+
+/* CRT vignette */
+#app::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse at center, transparent 60%, rgba(0, 0, 0, 0.4) 100%);
+  z-index: 9998;
+}
+
+/* Click ripple effect */
+@keyframes ripple-expand {
+  0% {
+    transform: translate(-50%, -50%) scale(0);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 0;
+  }
+}
+
+.click-ripple {
+  position: fixed;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 1.5px solid var(--accent);
+  box-shadow: var(--glow);
+  pointer-events: none;
+  z-index: 99999;
+  animation: ripple-expand 0.35s ease-out forwards;
 }
 
 /* Scrollbar styling */
@@ -69,12 +129,12 @@ a:hover {
   width: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: transparent;
+  background: var(--bg);
 }
 ::-webkit-scrollbar-thumb {
-  background: var(--border);
+  background: var(--border-light);
   border-radius: 3px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--border-light);
+  background: var(--accent-dim);
 }

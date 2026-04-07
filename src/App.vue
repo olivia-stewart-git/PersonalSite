@@ -93,19 +93,20 @@ onUnmounted(() => {
   align-items: center;
   gap: 8px;
   padding: 14px 14px 10px;
-  color: var(--text-dim);
+  color: var(--accent);
   font-size: 11px;
   font-weight: 600;
   text-transform: uppercase;
-  letter-spacing: 0.5px;
+  letter-spacing: 1px;
 }
 
 .sidebar-icon {
-  color: var(--icon-folder);
+  color: var(--accent);
 }
 
 .sidebar-title {
-  color: var(--text-dim);
+  color: var(--accent);
+  text-shadow: var(--glow);
 }
 
 .file-tree {
@@ -129,13 +130,15 @@ onUnmounted(() => {
 
 .file-item:hover {
   background: var(--sidebar-hover);
-  color: var(--text-bright);
+  color: var(--accent-hover);
   text-decoration: none;
+  text-shadow: var(--glow);
 }
 
 .file-item.active {
   background: var(--sidebar-active);
   color: var(--accent);
+  text-shadow: var(--glow);
 }
 
 .file-item.active .file-icon {
@@ -155,7 +158,8 @@ onUnmounted(() => {
   padding: 10px 14px;
   border-top: 1px solid var(--border);
   font-size: 11px;
-  color: var(--text-dim);
+  color: var(--accent-dim);
+  font-variant-numeric: tabular-nums;
 }
 
 .content-area {

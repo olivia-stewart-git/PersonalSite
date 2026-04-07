@@ -48,8 +48,9 @@ import TerminalWindow from '../components/TerminalWindow.vue'
 .greeting {
   font-size: 20px;
   font-weight: 600;
-  color: var(--text-bright);
+  color: var(--accent);
   margin-bottom: 6px;
+  text-shadow: var(--glow);
 }
 
 .intro {
@@ -92,12 +93,13 @@ import TerminalWindow from '../components/TerminalWindow.vue'
 
 .link-card:hover {
   background: var(--accent-subtle);
-  border-color: var(--accent);
+  border-color: var(--accent-dim);
   text-decoration: none;
+  box-shadow: var(--glow);
 }
 
 .link-card svg {
-  color: var(--icon-folder);
+  color: var(--accent);
   flex-shrink: 0;
 }
 
@@ -105,7 +107,7 @@ import TerminalWindow from '../components/TerminalWindow.vue'
   display: block;
   font-weight: 500;
   font-size: 13px;
-  color: var(--text-bright);
+  color: var(--accent);
 }
 
 .link-desc {

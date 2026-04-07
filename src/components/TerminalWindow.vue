@@ -24,7 +24,7 @@ defineProps<{
 <style scoped>
 .os-window {
   background: var(--surface);
-  border: 1px solid var(--border);
+  border: 1px solid var(--border-light);
   border-radius: var(--radius);
   overflow: hidden;
   display: flex;
@@ -33,8 +33,8 @@ defineProps<{
   max-width: 720px;
   max-height: 100%;
   box-shadow:
-    0 2px 8px rgba(0, 0, 0, 0.3),
-    0 0 0 1px rgba(255, 255, 255, 0.03);
+    0 0 1px rgba(51, 255, 51, 0.2),
+    0 0 12px rgba(51, 255, 51, 0.05);
 }
 
 .title-bar {
@@ -66,9 +66,10 @@ defineProps<{
 .title-bar-text {
   flex: 1;
   text-align: center;
-  color: var(--text-dim);
-  font-size: 12px;
+  color: var(--accent-dim);
+  font-size: 11px;
   font-weight: 500;
+  letter-spacing: 0.5px;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;

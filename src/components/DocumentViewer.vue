@@ -46,7 +46,7 @@ const renderedContent = computed(() => renderMarkdown(props.content));
 
 .doc-viewer {
   background: var(--surface);
-  border: 1px solid var(--border);
+  border: 1px solid var(--border-light);
   border-radius: var(--radius);
   width: 100%;
   max-width: 640px;
@@ -55,8 +55,9 @@ const renderedContent = computed(() => renderMarkdown(props.content));
   flex-direction: column;
   overflow: hidden;
   box-shadow:
-    0 4px 24px rgba(0, 0, 0, 0.5),
-    0 0 0 1px rgba(255, 255, 255, 0.03);
+    0 0 1px rgba(51, 255, 51, 0.2),
+    0 0 20px rgba(51, 255, 51, 0.06),
+    0 4px 24px rgba(0, 0, 0, 0.5);
 }
 
 .doc-titlebar {
@@ -101,9 +102,10 @@ const renderedContent = computed(() => renderMarkdown(props.content));
 .doc-titlebar-text {
   flex: 1;
   text-align: center;
-  color: var(--text-dim);
-  font-size: 12px;
+  color: var(--accent-dim);
+  font-size: 11px;
   font-weight: 500;
+  letter-spacing: 0.5px;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -124,18 +126,19 @@ const renderedContent = computed(() => renderMarkdown(props.content));
 }
 
 .doc-body :deep(h1) {
-  font-size: 22px;
+  font-size: 20px;
   font-weight: 600;
-  color: var(--text-bright);
+  color: var(--accent);
   margin-bottom: 16px;
   padding-bottom: 10px;
   border-bottom: 1px solid var(--border);
+  text-shadow: var(--glow);
 }
 
 .doc-body :deep(h2) {
-  font-size: 17px;
+  font-size: 16px;
   font-weight: 600;
-  color: var(--text-bright);
+  color: var(--accent);
   margin-top: 20px;
   margin-bottom: 8px;
 }
@@ -143,7 +146,7 @@ const renderedContent = computed(() => renderMarkdown(props.content));
 .doc-body :deep(h3) {
   font-size: 14px;
   font-weight: 600;
-  color: var(--text-bright);
+  color: var(--accent);
   margin-top: 16px;
   margin-bottom: 6px;
 }
@@ -167,7 +170,7 @@ const renderedContent = computed(() => renderMarkdown(props.content));
 }
 
 .doc-body :deep(strong) {
-  color: var(--text-bright);
+  color: var(--accent);
   font-weight: 600;
 }
 
