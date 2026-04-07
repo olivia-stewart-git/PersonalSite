@@ -1,0 +1,80 @@
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --bg: #1e1e2e;
+  --desktop: #252536;
+  --surface: #2a2a3d;
+  --surface-raised: #313147;
+  --border: #3b3b54;
+  --border-light: #4a4a66;
+  --accent: #7aa2f7;
+  --accent-hover: #89b4fa;
+  --accent-subtle: rgba(122, 162, 247, 0.1);
+  --text: #cdd6f4;
+  --text-dim: #9399b2;
+  --text-bright: #ffffff;
+  --sidebar-bg: #1a1a2a;
+  --sidebar-hover: #2a2a3d;
+  --sidebar-active: rgba(122, 162, 247, 0.15);
+  --titlebar-bg: #181825;
+  --btn-close: #f38ba8;
+  --btn-min: #f9e2af;
+  --btn-max: #a6e3a1;
+  --icon-file: #89b4fa;
+  --icon-folder: #f9e2af;
+  --font-system: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+  --font-mono: 'Consolas', 'Courier New', monospace;
+  --radius: 8px;
+  --radius-sm: 4px;
+}
+
+html, body {
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-system);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+#app {
+  height: 100%;
+  width: 100%;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--bg);
+}
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+a:hover {
+  color: var(--accent-hover);
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--border-light);
+}
