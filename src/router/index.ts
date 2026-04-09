@@ -3,6 +3,7 @@ import HomeView from '../views/HomeView.vue'
 import ProjectsView from '../views/ProjectsView.vue'
 import ArtView from '../views/ArtView.vue'
 import WritingView from '../views/WritingView.vue'
+import TimelineView from '../views/TimelineView.vue'
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
@@ -26,6 +27,11 @@ const router = createRouter({
       path: '/writing',
       name: 'writing',
       component: WritingView
+    },
+    {
+      path: '/timeline',
+      name: 'timeline',
+      component: TimelineView
     }
   ]
 })

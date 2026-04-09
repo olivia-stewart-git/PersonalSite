@@ -49,6 +49,7 @@
     <ProjectDetailViewer
       :open="viewerOpen"
       :project="activeProject"
+      :content="activeContent"
       @close="viewerOpen = false"
     />
   </div>
@@ -61,6 +62,14 @@ import DataTable from '../components/DataTable.vue'
 import ProjectDetailViewer from '../components/ProjectDetailViewer.vue'
 import { projectsManifest, type ProjectEntry } from '../content/manifest'
 
+const modules = import.meta.glob('../content/projects/*.md', { eager: true, query: '?raw', import: 'default' })
+
+const contentMap = new Map<string, string>()
+for (const [path, raw] of Object.entries(modules)) {
+  const slug = path.split('/').pop()!.replace(/\.md$/, '')
+  contentMap.set(slug, raw as string)
+}
+
 const sorted = [...projectsManifest].sort(
   (a, b) => new Date(b.date).getTime() - new Date(a.date).getTime(),
 )
@@ -70,9 +79,11 @@ const libraries = computed(() => sorted.filter(p => p.category === 'library'))
 
 const viewerOpen = ref(false)
 const activeProject = ref<ProjectEntry | null>(null)
+const activeContent = ref('')
 
 function openProject(project: ProjectEntry) {
   activeProject.value = project
+  activeContent.value = contentMap.get(project.slug) ?? ''
   viewerOpen.value = true
 }
 </script>

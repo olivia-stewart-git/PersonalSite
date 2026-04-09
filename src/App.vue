@@ -24,6 +24,10 @@
           <span class="file-indicator"></span>
           <span class="file-label">WRITING</span>
         </router-link>
+        <router-link to="/timeline" class="file-item" active-class="active">
+          <span class="file-indicator"></span>
+          <span class="file-label">TIMELINE</span>
+        </router-link>
       </nav>
       <div class="sidebar-status">
         <EvaDivider />

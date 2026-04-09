@@ -19,7 +19,7 @@
           <span class="meta-label">DATE</span>
           <span class="meta-value">{{ project.date }}</span>
         </div>
-        <p class="viewer-desc">{{ project.description }}</p>
+        <div v-if="renderedContent" class="viewer-desc" v-html="renderedContent"></div>
         <YouTubeEmbed v-if="project.videoUrl" :url="project.videoUrl" />
         <div class="viewer-links">
           <a
@@ -56,18 +56,23 @@
 </template>
 
 <script setup lang="ts">
+import { computed } from 'vue'
 import EvaButton from './EvaButton.vue'
 import YouTubeEmbed from './YouTubeEmbed.vue'
+import { renderMarkdown } from '../utils/markdown'
 import type { ProjectEntry } from '../content/manifest'
 
-defineProps<{
+const props = defineProps<{
   open: boolean
   project: ProjectEntry | null
+  content: string
 }>()
 
 defineEmits<{
   close: []
 }>()
+
+const renderedContent = computed(() => props.content ? renderMarkdown(props.content) : '')
 </script>
 
 <style scoped>
@@ -192,6 +197,37 @@ defineEmits<{
   font-size: 13px;
   line-height: 1.75;
   margin-bottom: 16px;
+}
+
+.viewer-desc :deep(h1) {
+  display: none;
+}
+
+.viewer-desc :deep(p) {
+  margin-bottom: 10px;
+}
+
+.viewer-desc :deep(code) {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  background: var(--surface-raised);
+  padding: 1px 5px;
+  border: 1px solid var(--border);
+  color: var(--accent);
+}
+
+.viewer-desc :deep(pre) {
+  background: var(--surface-raised);
+  border: 1px solid var(--border);
+  padding: 12px 16px;
+  overflow-x: auto;
+  margin-bottom: 12px;
+}
+
+.viewer-desc :deep(pre code) {
+  background: none;
+  border: none;
+  padding: 0;
 }
 
 .viewer-links {
