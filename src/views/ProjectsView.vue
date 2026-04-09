@@ -1,54 +1,121 @@
 <template>
-  <TerminalWindow title="projects">
-    <h2 class="page-title">PROJECTS</h2>
-    <div class="empty-state">
-      <span class="empty-marker"></span>
-      <p class="empty-text">// NO DATA IN SECTOR</p>
-      <p class="empty-sub">PROJECT ARCHIVES PENDING UPLOAD</p>
-    </div>
-  </TerminalWindow>
+  <div class="projects-layout">
+    <TerminalWindow title="game development">
+      <h2 class="page-title">GAMES</h2>
+      <DataTable>
+        <template #header>
+          <th>NAME</th>
+          <th>DESCRIPTION</th>
+          <th>DATE</th>
+        </template>
+        <template #body>
+          <tr
+            v-for="project in games"
+            :key="project.slug"
+            class="clickable-row"
+            @click="openProject(project)"
+          >
+            <td class="name-cell">{{ project.name }}</td>
+            <td class="brief-cell">{{ project.brief }}</td>
+            <td class="date-cell">{{ project.date }}</td>
+          </tr>
+        </template>
+      </DataTable>
+    </TerminalWindow>
+
+    <TerminalWindow title="libraries & tools">
+      <h2 class="page-title">LIBRARIES</h2>
+      <DataTable>
+        <template #header>
+          <th>NAME</th>
+          <th>DESCRIPTION</th>
+          <th>DATE</th>
+        </template>
+        <template #body>
+          <tr
+            v-for="project in libraries"
+            :key="project.slug"
+            class="clickable-row"
+            @click="openProject(project)"
+          >
+            <td class="name-cell">{{ project.name }}</td>
+            <td class="brief-cell">{{ project.brief }}</td>
+            <td class="date-cell">{{ project.date }}</td>
+          </tr>
+        </template>
+      </DataTable>
+    </TerminalWindow>
+
+    <ProjectDetailViewer
+      :open="viewerOpen"
+      :project="activeProject"
+      @close="viewerOpen = false"
+    />
+  </div>
 </template>
 
 <script setup lang="ts">
+import { ref, computed } from 'vue'
 import TerminalWindow from '../components/TerminalWindow.vue'
+import DataTable from '../components/DataTable.vue'
+import ProjectDetailViewer from '../components/ProjectDetailViewer.vue'
+import { projectsManifest, type ProjectEntry } from '../content/manifest'
+
+const sorted = [...projectsManifest].sort(
+  (a, b) => new Date(b.date).getTime() - new Date(a.date).getTime(),
+)
+
+const games = computed(() => sorted.filter(p => p.category === 'game'))
+const libraries = computed(() => sorted.filter(p => p.category === 'library'))
+
+const viewerOpen = ref(false)
+const activeProject = ref<ProjectEntry | null>(null)
+
+function openProject(project: ProjectEntry) {
+  activeProject.value = project
+  viewerOpen.value = true
+}
 </script>
 
 <style scoped>
+.projects-layout {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+}
+
 .page-title {
   font-family: var(--font-display);
   font-size: 22px;
   font-weight: 700;
   color: var(--accent);
-  margin-bottom: 24px;
+  margin-bottom: 16px;
   text-shadow: var(--glow);
   letter-spacing: 2px;
 }
 
-.empty-state {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  padding: 48px 0;
-  gap: 10px;
+.clickable-row {
+  cursor: pointer;
 }
 
-.empty-marker {
-  width: 24px;
-  height: 24px;
-  border: 2px solid var(--border-light);
-  margin-bottom: 8px;
+.name-cell {
+  font-family: var(--font-display);
+  font-weight: 600;
+  color: var(--accent) !important;
+  white-space: nowrap;
+  letter-spacing: 0.5px;
 }
 
-.empty-text {
-  color: var(--text-dim);
-  font-size: 12px;
-  letter-spacing: 1px;
+.brief-cell {
+  color: var(--text) !important;
+  font-size: 11px;
 }
 
-.empty-sub {
-  color: var(--text-dim);
-  font-size: 10px;
-  letter-spacing: 1px;
-  opacity: 0.6;
+.date-cell {
+  white-space: nowrap;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-dim) !important;
 }
 </style>

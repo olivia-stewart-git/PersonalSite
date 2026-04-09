@@ -54,7 +54,14 @@
 
     <TerminalWindow title="about">
       <h2 class="about-title">ABOUT</h2>
-      <p class="about-text">// OPERATOR PROFILE PENDING</p>
+      <div class="about-content">
+        <p class="about-text">
+          My name is <span class="highlight">Olivia Stewart</span>. I am a software engineer in Australia currently working for <span class="highlight">Canva</span>.
+        </p>
+        <p class="about-text">
+          I am passionate about all sorts of creative things, primarily game dev. This site is a place for me to put things I've worked on or talk about things I am passionate about!
+        </p>
+      </div>
     </TerminalWindow>
   </div>
 </template>
@@ -71,10 +78,16 @@ const links = [
     description: 'Source code repositories',
   },
   {
-    name: 'Site Repo',
-    url: 'https://github.com/olivia-stewart-git/PersonalSite',
-    label: 'PersonalSite',
-    description: 'This site\'s source code',
+    name: 'LinkedIn',
+    url: 'https://www.linkedin.com/in/olivia-stewart-763090267/',
+    label: 'linkedin.com/in/olivia-stewart',
+    description: 'Professional profile',
+  },
+  {
+    name: 'Itch.io',
+    url: 'https://arkleanim.itch.io',
+    label: 'arkleanim.itch.io',
+    description: 'Game releases & jam entries',
   },
 ]
 </script>
@@ -189,9 +202,21 @@ const links = [
   letter-spacing: 2px;
 }
 
+.about-content {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
 .about-text {
-  color: var(--text-dim);
-  font-size: 11px;
-  letter-spacing: 1px;
+  color: var(--text);
+  font-size: 12px;
+  line-height: 1.7;
+  letter-spacing: 0.3px;
+}
+
+.highlight {
+  color: var(--accent);
+  font-weight: 600;
 }
 </style>
