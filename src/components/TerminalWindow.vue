@@ -9,7 +9,7 @@
         <span class="header-status">ACTIVE</span>
       </div>
     </div>
-    <div class="panel-stripe"></div>
+    <EvaDivider variant="hazard" />
     <div class="panel-body">
       <slot />
     </div>
@@ -22,6 +22,7 @@
 
 <script setup lang="ts">
 import { computed } from 'vue'
+import EvaDivider from './EvaDivider.vue'
 
 const props = defineProps<{
   title: string
@@ -45,7 +46,6 @@ const sectionId = computed(() => {
   display: flex;
   flex-direction: column;
   width: 100%;
-  max-width: 720px;
   max-height: 100%;
   box-shadow:
     0 0 1px rgba(255, 102, 0, 0.3),
@@ -97,18 +97,6 @@ const sectionId = computed(() => {
   letter-spacing: 2px;
   padding: 2px 8px;
   border: 1px solid var(--accent-dim);
-}
-
-.panel-stripe {
-  background: repeating-linear-gradient(
-    -45deg,
-    var(--accent) 0px,
-    var(--accent) 3px,
-    transparent 3px,
-    transparent 7px
-  );
-  height: 2px;
-  opacity: 0.4;
 }
 
 .panel-body {

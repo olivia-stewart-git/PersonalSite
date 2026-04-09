@@ -5,7 +5,7 @@
         <span class="header-marker"></span>
         <span class="header-title">{{ title }}</span>
         <span class="header-status">VIEWING</span>
-        <button class="close-btn" @click="$emit('close')">CLOSE [X]</button>
+        <EvaButton variant="danger" @click="$emit('close')">CLOSE [X]</EvaButton>
       </div>
       <div class="doc-stripe"></div>
       <div class="doc-body" v-html="renderedContent"></div>
@@ -23,6 +23,7 @@
 <script setup lang="ts">
 import { computed } from "vue";
 import { renderMarkdown } from "../utils/markdown";
+import EvaButton from "./EvaButton.vue";
 
 const props = defineProps<{
   open: boolean;
@@ -104,24 +105,6 @@ const renderedContent = computed(() => renderMarkdown(props.content));
   padding: 2px 8px;
   font-weight: 600;
   flex-shrink: 0;
-}
-
-.close-btn {
-  background: none;
-  border: 1px solid var(--red);
-  color: var(--red);
-  font-family: var(--font-mono);
-  font-size: 9px;
-  letter-spacing: 1px;
-  padding: 3px 10px;
-  cursor: pointer;
-  transition: all 0.1s;
-  flex-shrink: 0;
-}
-
-.close-btn:hover {
-  background: var(--red);
-  color: var(--bg);
 }
 
 .doc-stripe {

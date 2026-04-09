@@ -1,6 +1,6 @@
 # Arkle.me
 
-A personal portfolio site built with Vue 3, TypeScript, and Vite, themed to look like a desktop operating system.
+A personal portfolio site built with Vue 3, TypeScript, and Vite, themed with a retro sci fi aesthetic.
 
 ## Getting Started
 

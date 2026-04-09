@@ -4,7 +4,7 @@
       <div class="sidebar-header">
         <div class="system-label">SYSTEM</div>
         <div class="system-name">ARKLE.ME</div>
-        <div class="hazard-stripe"></div>
+        <EvaDivider />
       </div>
       <div class="nav-label">NAVIGATION</div>
       <nav class="file-tree">
@@ -26,7 +26,7 @@
         </router-link>
       </nav>
       <div class="sidebar-status">
-        <div class="hazard-stripe"></div>
+        <EvaDivider />
         <div class="status-row">
           <span class="status-label">STATUS</span>
           <span class="status-value">OPERATIONAL</span>
@@ -38,15 +38,38 @@
       </div>
     </aside>
     <main class="content-area">
-      <router-view />
+      <div class="content-inner">
+        <router-view />
+      </div>
+      <div class="system-info-bar">
+        <TerminalWindow title="system information">
+          <div class="sys-info-content">
+            <div class="sys-info-row">
+              <span class="sys-info-label">SOURCE</span>
+              <a href="https://github.com/olivia-stewart-git/PersonalSite" target="_blank" rel="noopener noreferrer" class="sys-info-link">github.com/olivia-stewart-git/PersonalSite</a>
+            </div>
+            <div class="sys-info-row">
+              <span class="sys-info-label">LAST UPDATE</span>
+              <span class="sys-info-value">{{ buildDate }}</span>
+            </div>
+          </div>
+        </TerminalWindow>
+      </div>
     </main>
   </div>
 </template>
 
 <script setup lang="ts">
 import { ref, onMounted, onUnmounted } from 'vue'
+import TerminalWindow from './components/TerminalWindow.vue'
+import EvaDivider from './components/EvaDivider.vue'
 
 const time = ref('')
+const buildDate = new Date().toLocaleDateString('en-US', {
+  year: 'numeric',
+  month: 'short',
+  day: 'numeric',
+})
 let timer: number
 
 function updateTime() {
@@ -108,18 +131,6 @@ onUnmounted(() => {
   text-shadow: var(--glow);
   line-height: 1.1;
   margin: 4px 0 12px;
-}
-
-.hazard-stripe {
-  background: repeating-linear-gradient(
-    -45deg,
-    var(--accent) 0px,
-    var(--accent) 3px,
-    transparent 3px,
-    transparent 7px
-  );
-  height: 3px;
-  opacity: 0.5;
 }
 
 .nav-label {
@@ -212,9 +223,88 @@ onUnmounted(() => {
   flex: 1;
   padding: 20px;
   overflow-y: auto;
-  background: var(--desktop);
+  background:
+    radial-gradient(
+      ellipse at center,
+      transparent 50%,
+      rgba(0, 0, 0, 0.35) 80%,
+      rgba(0, 0, 0, 0.7) 100%
+    ),
+    repeating-linear-gradient(
+      0deg,
+      rgba(255, 102, 0, 0.012) 0px,
+      rgba(255, 102, 0, 0.012) 1px,
+      transparent 1px,
+      transparent 3px
+    ),
+    radial-gradient(
+      ellipse at 30% 20%,
+      rgba(255, 102, 0, 0.03) 0%,
+      transparent 50%
+    ),
+    radial-gradient(
+      ellipse at 70% 80%,
+      rgba(255, 102, 0, 0.02) 0%,
+      transparent 50%
+    ),
+    var(--desktop);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  position: relative;
+}
+
+.content-inner {
+  flex: 1;
   display: flex;
   align-items: flex-start;
   justify-content: center;
+  width: 100%;
+}
+
+.system-info-bar {
+  flex-shrink: 0;
+  width: 100%;
+}
+
+.sys-info-content {
+  display: flex;
+  gap: 32px;
+  flex-wrap: wrap;
+}
+
+.sys-info-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.sys-info-label {
+  font-family: var(--font-display);
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--text-dim);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.sys-info-value {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--accent);
+  letter-spacing: 0.5px;
+}
+
+.sys-info-link {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--accent);
+  text-decoration: none;
+  letter-spacing: 0.5px;
+}
+
+.sys-info-link:hover {
+  color: var(--accent-hover);
+  text-shadow: var(--glow);
 }
 </style>

@@ -1,44 +1,92 @@
 <template>
-  <TerminalWindow title="home">
-    <h2 class="greeting">HELLO, WORLD.</h2>
-    <p class="intro">Welcome to <strong>ARKLE.ME</strong> — personal operations terminal.</p>
+  <div class="home-layout">
+    <TerminalWindow title="home">
+      <h2 class="greeting">HELLO, WORLD.</h2>
+      <p class="intro">Welcome to my personal site.</p>
 
-    <div class="section">
-      <h3 class="section-title">// DIRECTORY INDEX</h3>
-      <div class="link-grid">
-        <router-link to="/projects" class="link-card">
-          <span class="card-indicator"></span>
-          <div>
-            <span class="link-name">PROJECTS</span>
-            <span class="link-desc">Development archives</span>
-          </div>
-        </router-link>
-        <router-link to="/art" class="link-card">
-          <span class="card-indicator"></span>
-          <div>
-            <span class="link-name">ART</span>
-            <span class="link-desc">Visual data output</span>
-          </div>
-        </router-link>
-        <router-link to="/writing" class="link-card">
-          <span class="card-indicator"></span>
-          <div>
-            <span class="link-name">WRITING</span>
-            <span class="link-desc">Text log entries</span>
-          </div>
-        </router-link>
+      <div class="section">
+        <h3 class="section-title">// DIRECTORY INDEX</h3>
+        <div class="link-grid">
+          <router-link to="/projects" class="link-card">
+            <span class="card-indicator"></span>
+            <div>
+              <span class="link-name">PROJECTS</span>
+              <span class="link-desc">Development archives</span>
+            </div>
+          </router-link>
+          <router-link to="/art" class="link-card">
+            <span class="card-indicator"></span>
+            <div>
+              <span class="link-name">ART</span>
+              <span class="link-desc">Visual data output</span>
+            </div>
+          </router-link>
+          <router-link to="/writing" class="link-card">
+            <span class="card-indicator"></span>
+            <div>
+              <span class="link-name">WRITING</span>
+              <span class="link-desc">Text log entries</span>
+            </div>
+          </router-link>
+        </div>
       </div>
-    </div>
 
-    <p class="hint">// SELECT SECTION FROM SIDEBAR TO NAVIGATE</p>
-  </TerminalWindow>
+      <div class="section">
+        <h3 class="section-title">// EXTERNAL LINKS</h3>
+        <DataTable>
+          <template #header>
+            <th>NAME</th>
+            <th>URL</th>
+            <th>DESCRIPTION</th>
+          </template>
+          <template #body>
+            <tr v-for="link in links" :key="link.name">
+              <td>{{ link.name }}</td>
+              <td><a :href="link.url" target="_blank" rel="noopener noreferrer">{{ link.label }}</a></td>
+              <td>{{ link.description }}</td>
+            </tr>
+          </template>
+        </DataTable>
+      </div>
+
+      <p class="hint">// SELECT SECTION FROM SIDEBAR TO NAVIGATE</p>
+    </TerminalWindow>
+
+    <TerminalWindow title="about">
+      <h2 class="about-title">ABOUT</h2>
+      <p class="about-text">// OPERATOR PROFILE PENDING</p>
+    </TerminalWindow>
+  </div>
 </template>
 
 <script setup lang="ts">
 import TerminalWindow from '../components/TerminalWindow.vue'
+import DataTable from '../components/DataTable.vue'
+
+const links = [
+  {
+    name: 'GitHub',
+    url: 'https://github.com/olivia-stewart-git',
+    label: 'github.com/olivia-stewart-git',
+    description: 'Source code repositories',
+  },
+  {
+    name: 'Site Repo',
+    url: 'https://github.com/olivia-stewart-git/PersonalSite',
+    label: 'PersonalSite',
+    description: 'This site\'s source code',
+  },
+]
 </script>
 
 <style scoped>
+.home-layout {
+  display: flex;
+  gap: 16px;
+  width: 100%;
+  align-items: flex-start;
+}
+
 .greeting {
   font-family: var(--font-display);
   font-size: 26px;
@@ -128,6 +176,22 @@ import TerminalWindow from '../components/TerminalWindow.vue'
 .hint {
   color: var(--text-dim);
   font-size: 10px;
+  letter-spacing: 1px;
+}
+
+.about-title {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--accent);
+  margin-bottom: 16px;
+  text-shadow: var(--glow);
+  letter-spacing: 2px;
+}
+
+.about-text {
+  color: var(--text-dim);
+  font-size: 11px;
   letter-spacing: 1px;
 }
 </style>
